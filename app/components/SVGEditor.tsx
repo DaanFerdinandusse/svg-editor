@@ -181,7 +181,7 @@ export default function SVGEditor() {
     }
   }, [history, historyIndex, loadHistoryState]);
 
-  // Setup keyboard shortcuts for undo/redo
+  // Setup keyboard shortcuts for undo/redo and delete
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
       const modifierKey = getModifierKey(event);
@@ -189,6 +189,7 @@ export default function SVGEditor() {
       const isUndoShortcut = modifierKey && event.key === 'z' && !event.shiftKey;
       const isRedoShortcut = (modifierKey && event.key === 'y') || 
                              (modifierKey && event.shiftKey && event.key === 'z');
+      const isDeleteKey = event.key === 'Backspace' || event.key === 'Delete';
 
       if (isUndoShortcut) {
         event.preventDefault();
@@ -199,11 +200,21 @@ export default function SVGEditor() {
         event.preventDefault();
         redo();
       }
+
+      if (isDeleteKey && selectedObject && fabricCanvasRef.current) {
+        event.preventDefault();
+        const activeObject = fabricCanvasRef.current.getActiveObject();
+        if (activeObject) {
+          fabricCanvasRef.current.remove(activeObject);
+          fabricCanvasRef.current.discardActiveObject();
+          fabricCanvasRef.current.renderAll();
+        }
+      }
     };
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [undo, redo]);
+  }, [undo, redo, selectedObject]);
 
   // Track canvas modifications and save to history
   useEffect(() => {

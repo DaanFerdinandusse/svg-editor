@@ -2,6 +2,9 @@
 
 A simple, powerful SVG editor built with Next.js and TypeScript. Upload, edit, and download SVG files with an intuitive drag-and-drop interface.
 
+[![Watch the video](https://cdn.loom.com/sessions/thumbnails/your-video-id-without-query.jpg)](https://www.loom.com/share/0244c385a1f141d5b56afbd51f1de0ab?sid=a6c0d88f-ff82-4a43-9601-86da4a0b086f)
+
+
 ## Features
 
 - 📤 **Upload Multiple SVGs**: Upload one or more SVG files at once

@@ -38,9 +38,9 @@ export default function SourceCodeModal({
 
   return (
     <div className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-50 p-4 animate-in fade-in duration-200">
-      <div className="bg-white rounded-2xl shadow-2xl max-w-4xl w-full max-h-[90vh] flex flex-col border border-gray-200/50 overflow-hidden">
+      <div className="bg-white rounded-2xl shadow-2xl max-w-5xl w-full h-[92vh] flex flex-col border border-gray-200/50 overflow-hidden">
         {/* Header */}
-        <div className="flex items-center justify-between p-6 bg-gradient-to-r from-[#2D2D2D] via-[#3D3D3D] to-[#2D2D2D]">
+        <div className="flex items-center justify-between p-5 bg-gradient-to-r from-[#2D2D2D] via-[#3D3D3D] to-[#2D2D2D]">
           <div>
             <h2 className="text-xl font-bold text-white">SVG Source Code</h2>
             <p className="text-[#E9E6E3] text-sm mt-0.5">View and edit your SVG code</p>
@@ -54,18 +54,17 @@ export default function SourceCodeModal({
         </div>
 
         {/* Content */}
-        <div className="flex-1 p-6 overflow-auto">
+        <div className="flex-1 p-5 flex flex-col min-h-0">
           <textarea
             value={code}
             onChange={(e) => setCode(e.target.value)}
-            className="w-full h-full font-mono text-sm bg-[#F7F5F3] border-2 border-[#E9E6E3] rounded-xl p-5 resize-none focus:outline-none focus:border-[#FF6B35] focus:ring-4 focus:ring-[#FF6B35]/10 transition-all"
+            className="w-full flex-1 font-mono text-sm bg-[#F7F5F3] border-2 border-[#E9E6E3] rounded-xl p-5 resize-none focus:outline-none focus:border-[#FF6B35] focus:ring-4 focus:ring-[#FF6B35]/10 transition-all"
             spellCheck={false}
-            rows={40}
           />
         </div>
 
         {/* Footer */}
-        <div className="flex items-center justify-between gap-3 p-6 border-t border-[#E9E6E3] bg-[#F7F5F3]/50">
+        <div className="flex items-center justify-between gap-3 p-4 border-t border-[#E9E6E3] bg-[#F7F5F3]/50">
           <div className="text-sm text-[#6B6B6B]">
             Edit the code above and click apply to update the canvas
           </div>
